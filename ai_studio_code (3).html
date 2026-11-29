@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Data Vantage Tech | We Transform Data Into Decision Making</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:#0A1931;color:#fff;font-size:14px}
+
+    header{position:fixed;top:0;left:0;right:0;z-index:100;background:#071224;display:flex;align-items:center;justify-content:space-between;padding:8px 4%;border-bottom:1px solid rgba(255,255,255,.06)}
+    .logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+    .logo img{width:44px;height:44px;object-fit:cover;border-radius:10px;border:2px solid #FF7A00;background:#1B3A5F}
+    .logo b{font-size:16px}
+    .logo span{font-size:10px;color:#A8D8F0;display:block;font-weight:400}
+
+    nav{display:flex;gap:12px}
+    nav a{color:#fff;text-decoration:none;font-weight:600;font-size:11px;transition:color .2s}
+    nav a:hover{color:#FF7A00}
+    .menu-btn{display:none;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
+
+    .hero{margin-top:60px;background:linear-gradient(180deg,#0A1931,#122A4D);padding:34px 4% 32px;text-align:center}
+    .hero h1{font-size:clamp(22px,4vw,30px);line-height:1.3}
+    .hero h1 em{color:#FF7A00;font-style:normal}
+    .hero p{max-width:620px;margin:10px auto;line-height:1.55;opacity:.9;font-size:12px}
+    .badge{display:inline-block;background:#FF7A00;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:10px}
+
+    .btn{display:inline-block;padding:8px 16px;border-radius:30px;text-decoration:none;font-weight:700;margin:3px;font-size:11px;border:0;cursor:pointer}
+    .btn-orange{background:#FF7A00;color:#fff}
+    .btn-white{background:#fff;color:#0A1931}
+    .btn-outline{border:1.5px solid #fff;color:#fff;background:transparent}
+
+    .stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+    .stat{background:rgba(255,255,255,.12);padding:9px 14px;border-radius:12px;min-width:100px}
+    .stat b{font-size:18px;color:#FFB800;display:block}
+    .stat span{font-size:11px}
+
+    section{padding:28px 4%;max-width:1100px;margin:auto;scroll-margin-top:68px}
+    h2{font-size:19px;margin-bottom:5px}
+    h2 span{color:#FF7A00}
+    .sub{color:#C9D6E8;margin-bottom:15px;font-size:11px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:#122A4D;border-radius:13px;padding:14px;border-top:3px solid #2D9CDB}
+    .card h3{margin:6px 0 5px;font-size:13px}
+    .card p{font-size:11px;line-height:1.55;color:#D6E2F0}
+
+    .price{font-size:17px;font-weight:800;color:#FF7A00;margin:6px 0}
+    .price small{font-size:11px}
+
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .member{background:#122A4D;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:14px}
+    .member .img-box{width:100%;height:260px;background:#1B3A5F;overflow:hidden}
+    .member .img-box img{width:100%;height:100%;object-fit:cover;display:block}
+    .member h3{margin:9px 0 2px;font-size:15px}
+    .role{color:#FF7A00;font-weight:700;font-size:11px}
+    .member p{font-size:11px;padding:0 12px;line-height:1.5;color:#C9D6E8;margin-top:6px}
+    .member a{display:inline-block;margin:8px 2px 0;padding:6px 11px;border-radius:20px;text-decoration:none;font-size:11px;font-weight:700}
+    .wa{background:#25D366;color:#fff}
+    .mail{background:#fff;color:#0A1931}
+
+    .project{background:#122A4D;border-radius:14px;overflow:hidden}
+    .project .thumb{height:155px;overflow:hidden;position:relative}
+    .project .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .project div{padding:12px}
+    .project h3{font-size:13px}
+    .project p{font-size:11px;color:#C9D6E8;line-height:1.45;margin:4px 0}
+    .project a{color:#FF7A00;font-weight:700;text-decoration:none;font-size:11px}
+
+    input,textarea,select{width:100%;padding:9px;border:1px solid #2A4A6A;border-radius:9px;margin-bottom:9px;background:#0A1931;color:#fff;font-size:12px}
+    textarea{min-height:80px;resize:vertical}
+
+    footer{background:#071224;text-align:center;padding:20px 4%;margin-top:20px}
+    footer h3{font-size:14px;margin-bottom:4px}
+    footer p{font-size:11px;color:#C9D6E8;line-height:1.6}
+
+    .post-card{background:#122A4D;border-radius:14px;padding:14px;margin-bottom:12px;border-left:4px solid #FF7A00}
+    .post-card h4{font-size:13px}
+    .post-card small{color:#FFB800;font-size:11px}
+    .post-card p{font-size:12px;line-height:1.55;margin:6px 0;color:#E6EDF5;white-space:pre-wrap}
+    .post-card img{width:100%;max-height:400px;object-fit:cover;border-radius:10px;margin-top:8px;display:block}
+
+    .comment-card{background:#0A1931;border:1px solid #2A4A6A;border-radius:12px;padding:12px;margin-bottom:10px}
+    .comment-card b{color:#FF7A00;font-size:12px}
+    .comment-card p{font-size:12px;line-height:1.5;margin:5px 0}
+
+    #chatBtn{position:fixed;bottom:16px;right:14px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2D9CDB,#FF7A00);border:0;font-size:24px;cursor:pointer;z-index:99;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+    #chatBox{position:fixed;bottom:76px;right:14px;width:330px;max-width:92vw;background:#122A4D;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:100;border:1px solid #2A4A6A;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+    .chat-head{background:#071224;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+    .chat-head button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+    #chatMsgs{height:260px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
+    .msg{padding:8px 10px;border-radius:12px;font-size:12px;max-width:88%;line-height:1.5}
+    .me{align-self:flex-end;background:#FF7A00;color:#fff}
+    .ai{align-self:flex-start;background:#EAF6FF;color:#111}
+    #chatInputRow{display:flex;padding:8px;gap:6px;background:#071224}
+    #chatInputRow input{margin:0;background:#fff;color:#000}
+    #chatInputRow button{background:#FF7A00;color:#fff;border:0;padding:0 14px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
+
+    .video-box{background:#122A4D;border-radius:15px;padding:20px 14px;text-align:center}
+    .video-box video{width:100%;max-width:650px;border-radius:12px;display:block;margin:auto}
+
+    .admin-box{background:#122A4D;border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid #2A4A6A}
+    .admin-item{background:#0A1931;padding:10px;border-radius:10px;margin:6px 0;font-size:12px;line-height:1.5}
+    .db-status{font-size:11px;padding:7px 10px;border-radius:8px;margin-bottom:12px;background:#0A1931;border:1px solid #2A4A6A}
+    #lockBtn{position:fixed;bottom:16px;left:14px;width:44px;height:44px;border-radius:50%;background:#071224;border:1px solid #333;font-size:20px;cursor:pointer;z-index:99;opacity:0.7;color:#fff}
+    #lockBtn:hover{opacity:1;border-color:#FF7A00}
+    #adminPanel{display:none;max-width:1100px;margin:16px auto;padding:0 4%}
+
+    @media(max-width:820px){
+      nav{display:none}
+      nav.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:#071224;padding:14px;border-bottom:1px solid #2A4A6A}
+      .menu-btn{display:block}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#home">
+      <img src="https://i.postimg.cc/Kjk7G017/IMG-20261128-WA0084.jpg" alt="DVT Logo">
+      <div><b>Data Vantage Tech</b><span>We Transform Data Into Decision Making</span></div>
+    </a>
+    <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">☰</button>
+    <nav onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#updates">Updates</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <div class="badge">🌍 Dar es Salaam • Tanzania • Working Worldwide 🌎</div>
+    <h1>We Transform <em>Data</em> Into Decision Making.</h1>
+    <p>Tanzanian youth innovation company. We help businesses use Data, AI &amp; Technology to grow faster, sell more and decide smarter.</p>
+    <a class="btn btn-orange" href="https://wa.me/255794423994" target="_blank">Order on WhatsApp - CEO</a>
+    <a class="btn btn-white" href="#services">Explore Services ↓</a>
+    <br>
+    <a class="btn btn-outline" href="#updates">See Latest Updates</a>
+
+    <div class="stats">
+      <div class="stat"><b>4+</b><span>Projects Done</span></div>
+      <div class="stat"><b>15+</b><span>Services</span></div>
+      <div class="stat"><b>100%</b><span>Client Focus</span></div>
+      <div class="stat"><b>24/7</b><span>AI Support</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About <span>Us</span></h2>
+    <p class="sub">Vijana wabunifu wa Kitanzania wenye ndoto kubwa ya Afrika</p>
+    <div class="grid">
+      <div class="card" style="border-top-color:#FF7A00">
+        <h3>🎯 Our Mission</h3>
+        <p>To <b>empower every business in Tanzania &amp; Africa</b> to stop guessing and start growing with Data &amp; AI.<br><br>We build <b>simple, affordable &amp; beautiful systems</b> that turn your daily sales into <b>clear decisions, more money &amp; real growth.</b><br><br><b>We don't just build websites - we build your future.</b></p>
+      </div>
+      <div class="card" style="border-top-color:#2D9CDB">
+        <h3>👁️ Our Vision</h3>
+        <p>To become <b>the leading Data &amp; AI company from Africa, trusted worldwide.</b><br><br>We dream of a day when the world says: <b>"If you want smart technology, go to Data Vantage Tech from Tanzania!"</b><br><br>🌍 <b>From Tanzania, For the World.</b></p>
+      </div>
+      <div class="card" style="border-top-color:#25D366">
+        <h3>💎 Why Choose Us?</h3>
+        <p><b>• Young, Fast &amp; Creative</b> - Tunajua wateja wa leo wanataka nini.<br><b>• Affordable</b> - Quality ya kimataifa, bei ya Kitanzania.<br><b>• On Time</b> - Kazi inakamilika haraka.<br><b>• 24/7 AI Support</b> - Tunakujibu usiku na mchana.<br><b>• We Teach You</b> - Hatukuachi peke yako.<br><br><b>Chagua sisi, ukue nasi!</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Our <span>Services</span></h2>
+    <p class="sub">Huduma zetu zote - Chagua unayohitaji, WhatsApp 0794423994</p>
+    <div class="grid">
+      <div class="card"><h3>Data Analysis &amp; Dashboards</h3><p>Sales &amp; customers data kuwa chati safi. Ujue unauza nini zaidi.</p></div>
+      <div class="card"><h3>AI Solutions &amp; Chatbots</h3><p>AI anayejibu wateja 24/7 WhatsApp &amp; Website, hata ukilala.</p></div>
+      <div class="card"><h3>Website Design</h3><p>Website za kisasa, za haraka, zinazofanya kazi vizuri simuni.</p></div>
+      <div class="card"><h3>E-Commerce &amp; Business Systems</h3><p>Duka online, booking, school system, inventory &amp; POS.</p></div>
+      <div class="card"><h3>Custom Laptop &amp; Phone Skins</h3><p><b>NEW!</b> Any design - Anime, logo, photo. Premium &amp; waterproof.</p></div>
+      <div class="card"><h3>Branding, Logo &amp; Social Media</h3><p>Logo, posters, business cards, social media management.</p></div>
+      <div class="card" style="border-top-color:#FF7A00"><h3>📜 Birth &amp; Death Certificate Verification</h3><p>Thibitisha cheti chako cha kuzaliwa / kifo haraka na kwa usalama.</p><b style="color:#FF7A00">TZS 10,000</b></div>
+      <div class="card" style="border-top-color:#FF7A00"><h3>🎓 University &amp; College Application</h3><p>Tunakusaidia kuomba chuo / chuo kikuu - TCU, NACTE, vyote.</p><b style="color:#FF7A00">TZS 5,000</b></div>
+      <div class="card" style="border-top-color:#25D366"><h3>💡 University Advice - FREE!</h3><p>Hujui chuo gani kuchagua? Kozi gani? Tukuongoze <b>BURE kabisa!</b></p><b style="color:#25D366">FREE - TZS 0</b></div>
+      <div class="card" style="border-top-color:#FF7A00"><h3>💰 HESLB Application</h3><p>Maombi ya mkopo wa HESLB - tunakujazia fomu sahihi, bila kukosea.</p><b style="color:#FF7A00">TZS 35,000</b></div>
+      <div class="card" style="border-top-color:#2D9CDB"><h3>📊 Data Analytics</h3><p>Uchambuzi wa kina wa data ya biashara yako - ripoti kamili na ushauri.</p><b style="color:#FF7A00">TZS 500,000</b></div>
+      <div class="card" style="border-top-color:#2D9CDB"><h3>🤖 Chatbot Set Up</h3><p>Tunakutengenezea Chatbot yako mwenyewe - WhatsApp &amp; Website.</p><b style="color:#FF7A00">TZS 800,000</b></div>
+      <div class="card"><h3>💼 Business Management</h3><p>Tunasimamia biashara yako - mauzo, stock, wateja, ripoti.</p><b style="color:#FF7A00">TZS 50,000</b></div>
+      <div class="card"><h3>👓 Meta Glass Production</h3><p>Tunatengeneza Meta Glass - miwani ya kisasa ya teknolojia.</p><b style="color:#FF7A00">TZS 150,000</b></div>
+      <div class="card"><h3>🎨 Graphics &amp; Design Generally</h3><p>Design zote - posters, banners, logos, branding kamili.</p><b style="color:#FF7A00">TZS 500,000</b></div>
+      <div class="card"><h3>💳 Electronic Card</h3><p>Kadi za kielektroniki - business card ya kisasa, scan tu!</p><b style="color:#FF7A00">TZS 50,000</b></div>
+    </div>
+    <div style="text-align:center;margin-top:14px">
+      <a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20a%20service" target="_blank">Agiza Huduma Sasa - WhatsApp</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="video-box">
+      <h2>Tazama <span style="color:#FF7A00">Custom Skins</span></h2>
+      <p style="color:#ddd;margin:8px 0 14px;font-size:11px">Hivi ndivyo tunavyobadilisha Laptop yako kuwa ya kifahari!</p>
+      <video controls playsinline preload="metadata">
+        <source src="skin-video.mp4" type="video/mp4">
+      </video>
+      <div style="margin-top:12px">
+        <a href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Custom%20Laptop%20Skin" target="_blank" class="btn btn-orange">Agiza Skin Sasa</a>
+      </div>
+      <p style="color:#FFB800;margin-top:8px;font-weight:700;font-size:11px">Bei: TZS 25,000 - 60,000 | $10 - $25 | Dar es Salaam</p>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Our <span>Team</span></h2>
+    <p class="sub">CEO &amp; Manager wa Data Vantage Tech</p>
+    <div class="team-grid">
+      <div class="member">
+        <div class="img-box"><img src="https://i.postimg.cc/MKm0WfTs/IMG-20261128-WA0086.jpg" alt="Alex David Chamla"></div>
+        <h3>Alex David Chamla</h3>
+        <div class="role">Founder &amp; CEO</div>
+        <p><b>Bachelor of Data Science with AI</b> - Chuo cha Takwimu (Year 1)<br>Msingi: Bunge • O-Level: Mwanalugali • A-Level: Kibiti Boys</p>
+        <a class="wa" href="https://wa.me/255794423994" target="_blank">WhatsApp CEO</a>
+        <a class="mail" href="mailto:alexchamla30@gmail.com">Email CEO</a>
+      </div>
+      <div class="member">
+        <div class="img-box"><img src="https://i.postimg.cc/8PRwnP6z/IMG-20261128-WA0208.jpg" alt="Gennierose Faustine"></div>
+        <h3>Gennierose Faustine</h3>
+        <div class="role">Manager</div>
+        <p><b>Data Science with AI Student</b><br>Msingi: Green Valley • O-Level: Ridge Valley • A-Level: Bwiru Girls</p>
+        <a class="wa" href="https://wa.me/255710544643" target="_blank">WhatsApp Manager</a>
+        <a class="mail" href="mailto:generosefaustine460@gmail.com">Email Manager</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <h2>DVT <span>Updates</span> 📢</h2>
+    <p class="sub">Habari mpya kutoka kwa CEO &amp; Manager - Kila mtu duniani anaona hapa!</p>
+    <div id="postsList"><p class="sub">Inapakia habari...</p></div>
+
+    <div class="card" style="margin-top:16px;border-top-color:#FF7A00">
+      <h3>💬 Maoni ya Wateja &amp; Wageni</h3>
+      <p style="margin-bottom:10px">Tuachie maoni au swali lako hapa chini (kila mtu ataona):</p>
+      <div id="commentsList"></div>
+      <form onsubmit="addComment(event)">
+        <input id="cmtName" placeholder="Jina lako *" required>
+        <textarea id="cmtText" placeholder="Andika maoni yako hapa *" required></textarea>
+        <button type="submit" id="cmtSubmitBtn" class="btn btn-orange">Tuma Maoni</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Review - <span>Our Work</span></h2>
+    <p class="sub">Picha za kweli za kazi zetu</p>
+    <div class="grid">
+      <div class="project">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80" alt="Sharifa Cosmetics"></div>
+        <div><h3>Sharifa Cosmetics Soln</h3><p>Cosmetics system &amp; shop online. Urembo wa kisasa.</p><a href="https://sharifa-cosmetics-soln.ai.studio" target="_blank">View Live →</a></div>
+      </div>
+      <div class="project">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="All in One E-AI"></div>
+        <div><h3>All-in-One E-AI</h3><p>AI platform for education - all AI tools in one place.</p><a href="https://all-in-one-e-ai.ai.studio" target="_blank">View Live →</a></div>
+      </div>
+      <div class="project">
+        <div class="thumb" style="background:#fff;display:grid;place-items:center;padding:14px;height:155px">
+          <img src="https://www.gerf.or.tz/images/made/images/logos/tfs_logo_600_393shar-50brig-20.png" alt="TFS Sao Hill Iringa Logo" style="width:100%;height:100%;object-fit:contain">
+        </div>
+        <div><h3>TFS Sao Hill - Iringa</h3><p>School website &amp; system. TFS - Wakala wa Huduma za Misitu Tanzania. Misitu ni Mali. Shamba kubwa - Hekta 135,903, Mufindi, Iringa.</p><a href="https://tfssaohill.netlify.app" target="_blank">View Live →</a></div>
+      </div>
+      <div class="project">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=80" alt="Lovely Marzipan"></div>
+        <div><h3>Lovely Marzipan</h3><p>Sweet business website &amp; branding. Keki na biashara.</p><a href="https://lovely-marzipan-7f396e.netlify.app" target="_blank">View Live →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing - <span>Bei Zetu</span></h2>
+    <p class="sub">Bei zote ni za Kitanzania - Agiza kwa WhatsApp 0794423994</p>
+    <div class="grid">
+      <div class="card"><h3>Starter Website</h3><div class="price">TZS 150,000 <small>/ $60</small></div><p>• 1-5 Pages • Mobile Friendly • WhatsApp Button</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Starter%20Website" target="_blank">Order Now</a></div>
+      <div class="card" style="border-top-color:#FF7A00"><h3>Business Pro - Popular</h3><div class="price">TZS 350,000 <small>/ $140</small></div><p>• Full Website + Admin • AI Chatbot • PWA App</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Business%20Pro" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Custom Skin</h3><div class="price">TZS 25,000 - 60,000 <small>/ $10 - $25</small></div><p>• Any Design • Premium • Waterproof</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Skin" target="_blank">Order Skin</a></div>
+      <div class="card"><h3>Birth / Death Certificate Verification</h3><div class="price">TZS 10,000</div><p>Thibitisha cheti chako haraka &amp; kwa usalama.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Certificate%20Verification" target="_blank">Order Now</a></div>
+      <div class="card"><h3>University &amp; College Application</h3><div class="price">TZS 5,000</div><p>Kuomba chuo / chuo kikuu - TCU, NACTE, vyote.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20University%20Application" target="_blank">Order Now</a></div>
+      <div class="card" style="border-top-color:#25D366"><h3>University Advice</h3><div class="price">FREE <small>- TZS 0</small></div><p>Hujui chuo gani? Kozi gani? Tukuongoze BURE!</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20need%20University%20Advice%20FREE" target="_blank">Get Free Advice</a></div>
+      <div class="card"><h3>HESLB Application</h3><div class="price">TZS 35,000</div><p>Maombi ya mkopo wa HESLB - fomu sahihi, bila kukosea.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20HESLB%20Application" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Data Analytics</h3><div class="price">TZS 500,000</div><p>Uchambuzi wa kina wa data + ripoti kamili.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Data%20Analytics" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Chatbot Set Up</h3><div class="price">TZS 800,000</div><p>Chatbot yako mwenyewe - WhatsApp &amp; Website 24/7.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Chatbot%20Setup" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Business Management</h3><div class="price">TZS 50,000</div><p>Tunasimamia biashara yako - mauzo, stock, wateja.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Business%20Management" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Meta Glass Production</h3><div class="price">TZS 150,000</div><p>Meta Glass - miwani ya kisasa ya teknolojia.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Meta%20Glass" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Graphics &amp; Design Generally</h3><div class="price">TZS 500,000</div><p>Design zote - posters, banners, logos, branding.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Graphics%20Design" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Electronic Card</h3><div class="price">TZS 50,000</div><p>Kadi ya kielektroniki - business card ya kisasa.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Electronic%20Card" target="_blank">Order Now</a></div>
+      <div class="card"><h3>Data &amp; AI System</h3><div class="price">TZS 800,000+</div><p>Data Dashboard + AI System + Training.</p><a class="btn btn-orange" href="https://wa.me/255794423994?text=Hi%20DVT!%20I%20want%20Data%20%26%20AI%20System" target="_blank">Order Now</a></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact <span>Us</span></h2>
+    <p class="sub">Wasiliana nasi moja kwa moja au agiza huduma hapa</p>
+    <div class="grid">
+      <div class="card">
+        <h3>📍 Dar es Salaam, Tanzania</h3>
+        <p>
+          <b>CEO:</b> 0794423994 - alexchamla30@gmail.com<br>
+          <b>Manager:</b> 0710544643 - generosefaustine460@gmail.com<br><br>
+          Karibu sana! Tuko tayari kukusaidia.<br><br>
+          <a class="btn btn-orange" href="https://wa.me/255794423994" target="_blank">WhatsApp Us Now</a>
+        </p>
+      </div>
+
+      <div class="card" style="border-top-color:#FF7A00">
+        <h3>📩 Agiza Kazi Hapa</h3>
+        <form onsubmit="submitOrder(event)">
+          <input id="reqName" placeholder="Jina lako *" required>
+          <input id="reqPhone" placeholder="Simu / WhatsApp *" required>
+          <select id="reqService">
+            <option>Nataka Website</option>
+            <option>Nataka System</option>
+            <option>Nataka Skin</option>
+            <option>Nataka HESLB</option>
+            <option>Nataka University Application</option>
+            <option>Nataka University Advice (FREE)</option>
+            <option>Nataka Birth/Death Verification</option>
+            <option>Nataka Data Analytics</option>
+            <option>Nataka AI Chatbot</option>
+            <option>Nataka Business Management</option>
+            <option>Nataka Meta Glass</option>
+            <option>Nataka Graphics &amp; Design</option>
+            <option>Nataka Electronic Card</option>
+            <option>Nataka Data &amp; AI System</option>
+          </select>
+          <textarea id="reqNotes" placeholder="Eleza mahitaji yako kwa ufupi..."></textarea>
+          <button type="submit" id="orderSubmitBtn" class="btn btn-orange" style="width:100%">Tuma Oda (Firebase + WhatsApp)</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel">
+    <div class="admin-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="color:#FF7A00">🔐 DVT Admin Panel (CEO &amp; Manager)</h3>
+        <button class="btn btn-outline" onclick="toggleAdmin(false)">Funga Admin</button>
+      </div>
+
+      <div id="dbStatus" class="db-status">Inakagua muunganisho wa Firebase...</div>
+
+      <form onsubmit="addPost(event)" style="margin-bottom:16px">
+        <input id="postTitle" placeholder="Kichwa cha Habari (Update Title) *" required>
+        <select id="postAuthor">
+          <option value="Alex David Chamla (CEO)">Alex David Chamla (CEO)</option>
+          <option value="Gennierose Faustine (Manager)">Gennierose Faustine (Manager)</option>
+        </select>
+        <input id="postImg" placeholder="Link ya Picha (Hiari - URL)">
+        <label style="display:block;font-size:11px;color:#C9D6E8;margin-bottom:4px">Au chagua picha moja kwa moja kutoka kwenye simu/kompyuta (Hiari):</label>
+        <input id="postFile" type="file" accept="image/*" style="padding:6px">
+        <textarea id="postBody" placeholder="Ujumbe kamili wa habari/update *" required></textarea>
+        <button type="submit" id="postSubmitBtn" class="btn btn-orange">Chapisha Update Duniani Kote</button>
+      </form>
+
+      <h4 style="margin-bottom:6px;color:#A8D8F0">📋 Oda Zilizotumwa (Agiza Kazi Hapa):</h4>
+      <div id="adminOrders"></div>
+    </div>
+  </div>
+
+  <footer>
+    <h3>Data Vantage Tech</h3>
+    <p>We Transform Data Into Decision Making • Dar es Salaam, Tanzania<br>
+    CEO: 0794423994 | Manager: 0710544643<br>
+    © 2026 Data Vantage Tech. All Rights Reserved.</p>
+  </footer>
+
+  <button id="lockBtn" onclick="openAdminPrompt()" title="Admin Panel">🔒</button>
+  <button id="chatBtn" onclick="toggleChat()" title="Chat with DVT AI">🤖</button>
+
+  <div id="chatBox">
+    <div class="chat-head">
+      <span>🤖 DVT AI Assistant (24/7)</span>
+      <button onclick="toggleChat()">✕</button>
+    </div>
+    <div id="chatMsgs">
+      <div class="msg ai">Habari! Karibu <b>Data Vantage Tech</b>. Uliza kuhusu huduma zetu (Website, AI Chatbot, Data Analytics, HESLB, Chuo, Skins, bei zetu) na nitakujibu papo hapo!</div>
+    </div>
+    <div id="chatInputRow">
+      <input id="chatInput" placeholder="Andika swali lako..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">Tuma</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAUm3h-92100v8F6NcQgSxQ8wNArdpZE1w",
+      authDomain: "data-vantage-tech-hub.firebaseapp.com",
+      projectId: "data-vantage-tech-hub",
+      storageBucket: "data-vantage-tech-hub.firebasestorage.app",
+      messagingSenderId: "141876635584",
+      appId: "1:141876635584:web:ae9c4d894de797383e4a25",
+      measurementId: "G-TG8W8XC53P"
+    };
+
+    const ADMIN_PIN = "DVT2026";
+    const WA_CEO = "255794423994";
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("WEKA_");
+    let db = null;
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    }
+
+    const defaultPosts = [
+      {
+        id: "default-1",
+        title: "Karibu Data Vantage Tech — Huduma Mpya 2026!",
+        author: "Alex David Chamla (CEO)",
+        dateText: "DVT Official",
+        img: "",
+        body: "Tunafurahi kukuletea huduma za kisasa za Data Analytics, AI Chatbots, Websites, Custom Laptop Skins, pamoja na msaada wa maombi ya Vyuo (TCU/NACTE) na HESLB!"
+      }
+    ];
+
+    let posts = isFirebaseConfigured ? [] : (JSON.parse(localStorage.getItem("dvt_posts") || "null") || defaultPosts);
+    let comments = isFirebaseConfigured ? [] : (JSON.parse(localStorage.getItem("dvt_comments") || "[]"));
+    let orders = isFirebaseConfigured ? [] : (JSON.parse(localStorage.getItem("dvt_orders") || "[]"));
+    let isAdmin = false;
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function updateStatusBanner() {
+      const el = document.getElementById("dbStatus");
+      if (!el) return;
+      if (isFirebaseConfigured) {
+        el.innerHTML = "🟢 <b>Live Firebase Database:</b> Imeunganishwa! Ukipost hapa, kila mtu duniani anaona papo hapo.";
+        el.style.borderColor = "#25D366";
+      } else {
+        el.innerHTML = "⚠️ <b>Demo Mode (LocalStorage):</b> Bado hujaweka <code>firebaseConfig</code> yako kwenye code. Weka config ya Firebase ili updates zionekane duniani kote.";
+        el.style.borderColor = "#FFB800";
+      }
+    }
+
+    function renderUpdates() {
+      const pList = document.getElementById("postsList");
+      const displayPosts = posts.length ? posts : (isFirebaseConfigured ? [] : defaultPosts);
+
+      if (!displayPosts.length) {
+        pList.innerHTML = `<div class="post-card"><h4>Karibu DVT Updates</h4><p>Bado hakuna habari mpya zilizochapishwa kwenye database. CEO/Manager akipost zitaonekana hapa papo hapo!</p></div>`;
+      } else {
+        pList.innerHTML = displayPosts.map(p => `
+          <div class="post-card">
+            <h4>${esc(p.title)}</h4>
+            <small>${esc(p.author)} • ${esc(p.dateText || "")}</small>
+            <p>${esc(p.body)}</p>
+            ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}">` : ""}
+            ${isAdmin && p.id !== "default-1" ? `<button class="btn btn-outline" style="margin-top:8px;font-size:10px" onclick="deletePost('${esc(p.id)}')">Futa Post</button>` : ""}
+          </div>
+        `).join("");
+      }
+
+      const cList = document.getElementById("commentsList");
+      if (!comments.length) {
+        cList.innerHTML = `<p class="sub" style="margin-bottom:10px">Kuwa wa kwanza kuacha maoni yako hapa!</p>`;
+      } else {
+        cList.innerHTML = comments.map(c => `
+          <div class="comment-card">
+            <b>${esc(c.name)}</b> <small style="color:#C9D6E8;font-size:10px">${esc(c.dateText || "")}</small>
+            <p>${esc(c.text)}</p>
+            ${isAdmin ? `<button class="btn btn-outline" style="font-size:10px;padding:3px 8px" onclick="deleteComment('${esc(c.id)}')">Futa</button>` : ""}
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderOrders() {
+      const box = document.getElementById("adminOrders");
+      if (!orders.length) {
+        box.innerHTML = `<div class="admin-item">Bado hakuna oda iliyotumwa kupitia fomu.</div>`;
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="admin-item">
+          <b>${esc(o.name)}</b> (${esc(o.phone)}) — <span style="color:#FFB800">${esc(o.service)}</span><br>
+          <small>${esc(o.dateText || "")}</small><br>
+          ${esc(o.notes || "Hakuna maelezo ya ziada")}<br>
+          <button class="btn btn-outline" style="margin-top:6px;font-size:10px;padding:3px 8px" onclick="deleteOrder('${esc(o.id)}')">Futa Oda</button>
+        </div>
+      `).join("");
+    }
+
+    if (isFirebaseConfigured && db) {
+      const postsQ = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+      onSnapshot(postsQ, snap => {
+        posts = snap.docs.map(d => {
+          const data = d.data();
+          const dt = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString() : (data.dateText || "Sasa hivi");
+          return { id: d.id, ...data, dateText: dt };
+        });
+        renderUpdates();
+      }, err => {
+        console.error("Posts listener error:", err);
+        document.getElementById("postsList").innerHTML = `<p class="sub">Tatizo la Firestore Rules au mtandao: ${esc(err.message)}</p>`;
+      });
+
+      const commentsQ = query(collection(db, "comments"), orderBy("createdAt", "desc"));
+      onSnapshot(commentsQ, snap => {
+        comments = snap.docs.map(d => {
+          const data = d.data();
+          const dt = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleDateString() : (data.dateText || "");
+          return { id: d.id, ...data, dateText: dt };
+        });
+        renderUpdates();
+      });
+
+      const ordersQ = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(ordersQ, snap => {
+        orders = snap.docs.map(d => {
+          const data = d.data();
+          const dt = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString() : (data.dateText || "");
+          return { id: d.id, ...data, dateText: dt };
+        });
+        if (isAdmin) renderOrders();
+      });
+    } else {
+      renderUpdates();
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 800;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.addPost = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("postSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Inachapisha...";
+
+      try {
+        const title = document.getElementById("postTitle").value.trim();
+        const author = document.getElementById("postAuthor").value;
+        const body = document.getElementById("postBody").value.trim();
+        let img = document.getElementById("postImg").value.trim();
+        const file = document.getElementById("postFile").files[0];
+
+        if (file) {
+          img = await compressImage(file);
+        }
+
+        if (isFirebaseConfigured && db) {
+          await addDoc(collection(db, "posts"), {
+            title,
+            author,
+            body,
+            img,
+            dateText: new Date().toLocaleString(),
+            createdAt: serverTimestamp()
+          });
+        } else {
+          posts.unshift({
+            id: String(Date.now()),
+            title,
+            author,
+            body,
+            img,
+            dateText: new Date().toLocaleString()
+          });
+          localStorage.setItem("dvt_posts", JSON.stringify(posts));
+          renderUpdates();
+        }
+        e.target.reset();
+        alert("Habari imechapishwa!");
+      } catch (err) {
+        alert("Imeshindwa kupost: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Chapisha Update Duniani Kote";
+      }
+    };
+
+    window.deletePost = async function(id) {
+      if (!confirm("Futa habari hii?")) return;
+      if (isFirebaseConfigured && db) {
+        await deleteDoc(doc(db, "posts", id));
+      } else {
+        posts = posts.filter(p => p.id !== id);
+        localStorage.setItem("dvt_posts", JSON.stringify(posts));
+        renderUpdates();
+      }
+    };
+
+    window.addComment = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("cmtSubmitBtn");
+      btn.disabled = true;
+      try {
+        const name = document.getElementById("cmtName").value.trim();
+        const text = document.getElementById("cmtText").value.trim();
+        if (!name || !text) return;
+
+        if (isFirebaseConfigured && db) {
+          await addDoc(collection(db, "comments"), {
+            name,
+            text,
+            dateText: new Date().toLocaleDateString(),
+            createdAt: serverTimestamp()
+          });
+        } else {
+          comments.unshift({
+            id: String(Date.now()),
+            name,
+            text,
+            dateText: new Date().toLocaleDateString()
+          });
+          localStorage.setItem("dvt_comments", JSON.stringify(comments));
+          renderUpdates();
+        }
+        e.target.reset();
+      } catch (err) {
+        alert("Imeshindwa kutuma maoni: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.deleteComment = async function(id) {
+      if (isFirebaseConfigured && db) {
+        await deleteDoc(doc(db, "comments", id));
+      } else {
+        comments = comments.filter(c => c.id !== id);
+        localStorage.setItem("dvt_comments", JSON.stringify(comments));
+        renderUpdates();
+      }
+    };
+
+    window.submitOrder = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("orderSubmitBtn");
+      btn.disabled = true;
+      try {
+        const name = document.getElementById("reqName").value.trim();
+        const phone = document.getElementById("reqPhone").value.trim();
+        const service = document.getElementById("reqService").value;
+        const notes = document.getElementById("reqNotes").value.trim();
+
+        if (isFirebaseConfigured && db) {
+          await addDoc(collection(db, "orders"), {
+            name,
+            phone,
+            service,
+            notes,
+            dateText: new Date().toLocaleString(),
+            createdAt: serverTimestamp()
+          });
+        } else {
+          orders.unshift({
+            id: String(Date.now()),
+            name,
+            phone,
+            service,
+            notes,
+            dateText: new Date().toLocaleString()
+          });
+          localStorage.setItem("dvt_orders", JSON.stringify(orders));
+          if (isAdmin) renderOrders();
+        }
+
+        const msg = `Habari Data Vantage Tech!%0AJina: ${encodeURIComponent(name)}%0ASimu: ${encodeURIComponent(phone)}%0AHuduma: ${encodeURIComponent(service)}%0AMaelezo: ${encodeURIComponent(notes || "-")}`;
+        window.open(`https://wa.me/${WA_CEO}?text=${msg}`, "_blank");
+        e.target.reset();
+        alert("Oda yako imehifadhiwa na inatumwa WhatsApp!");
+      } catch (err) {
+        alert("Hitilafu: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.deleteOrder = async function(id) {
+      if (isFirebaseConfigured && db) {
+        await deleteDoc(doc(db, "orders", id));
+      } else {
+        orders = orders.filter(o => o.id !== id);
+        localStorage.setItem("dvt_orders", JSON.stringify(orders));
+        renderOrders();
+      }
+    };
+
+    window.openAdminPrompt = function() {
+      if (isAdmin) {
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const pin = prompt("Ingiza Admin PIN:");
+      if (pin === ADMIN_PIN) {
+        window.toggleAdmin(true);
+      } else if (pin !== null) {
+        alert("PIN si sahihi!");
+      }
+    };
+
+    window.toggleAdmin = function(show) {
+      isAdmin = show;
+      document.getElementById("adminPanel").style.display = show ? "block" : "none";
+      updateStatusBanner();
+      renderUpdates();
+      if (show) {
+        renderOrders();
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.toggleChat = function() {
+      const box = document.getElementById("chatBox");
+      box.style.display = box.style.display === "flex" ? "none" : "flex";
+    };
+
+    function getAIReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes("website") || s.includes("web")) return "Starter Website ni TZS 150,000 ($60) na Business Pro (Website + Admin + AI Chatbot + PWA) ni TZS 350,000 ($140).";
+      if (s.includes("skin") || s.includes("laptop")) return "Custom Laptop & Phone Skins zinapatikana kwa TZS 25,000 - 60,000 ($10 - $25), waterproof na design yoyote unayotaka!";
+      if (s.includes("heslb") || s.includes("mkopo")) return "Maombi ya mkopo wa HESLB tunajaza fomu kwa usahihi kwa TZS 35,000 tu.";
+      if (s.includes("chuo") || s.includes("university") || s.includes("tcu") || s.includes("nacte")) return "Maombi ya chuo (TCU/NACTE) ni TZS 5,000, na Ushauri wa kuchagua chuo/kozi ni BURE kabisa (TZS 0)!";
+      if (s.includes("cheti") || s.includes("birth") || s.includes("death")) return "Uhakiki wa cheti cha kuzaliwa/kifo ni TZS 10,000.";
+      if (s.includes("chatbot") || s.includes("ai") || s.includes("data")) return "Data Analytics ni TZS 500,000, Chatbot Set Up ni TZS 800,000, na Data & AI System kamili ni kuanzia TZS 800,000+.";
+      if (s.includes("namba") || s.includes("contact") || s.includes("simu") || s.includes("whatsapp") || s.includes("ceo") || s.includes("manager")) {
+        return "CEO (Alex Chamla): 0794423994 | Manager (Gennierose Faustine): 0710544643. Tunapatikana Dar es Salaam, Tanzania.";
+      }
+      return "Asante kwa kuwasiliana na Data Vantage Tech! Unaweza kuniuliza kuhusu Website, Skins, HESLB, Chuo, Data/AI au kubonyeza 'Agiza Kazi Hapa' / WhatsApp 0794423994.";
+    }
+
+    window.sendChat = function() {
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const msgs = document.getElementById("chatMsgs");
+      msgs.innerHTML += `<div class="msg me">${esc(text)}</div>`;
+      inp.value = "";
+      setTimeout(() => {
+        msgs.innerHTML += `<div class="msg ai">${getAIReply(text)}</div>`;
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 300);
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+  </script>
+</body>
+</html>
